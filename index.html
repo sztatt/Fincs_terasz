@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Fincsi Terasz Ruzsán: kávé, sütemény, szendvics és egy kedves hely, ahol jó megállni."
+    />
+    <title>Fincsi Terasz | Ruzsa</title>
+    <style>
+      :root {
+        --ink: #241915;
+        --muted: #6c5c54;
+        --paper: #fffaf3;
+        --line: #e7d7c7;
+        --cream: #f7ead9;
+        --mint: #4b7d69;
+        --tomato: #b94731;
+        --mustard: #d79b2b;
+        --shadow: 0 22px 70px rgba(43, 28, 18, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .site-header {
+        position: fixed;
+        z-index: 10;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 18px clamp(18px, 4vw, 52px);
+        background: rgba(255, 250, 243, 0.86);
+        border-bottom: 1px solid rgba(231, 215, 199, 0.72);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 850;
+        letter-spacing: 0;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 8px;
+        background: var(--tomato);
+        color: #fff9ef;
+        font-weight: 900;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: clamp(12px, 2vw, 28px);
+        color: var(--muted);
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+      }
+
+      .hero {
+        min-height: 92vh;
+        display: grid;
+        align-items: end;
+        padding: 110px clamp(18px, 5vw, 68px) 38px;
+        background:
+          linear-gradient(90deg, rgba(24, 16, 11, 0.78), rgba(24, 16, 11, 0.34) 48%, rgba(24, 16, 11, 0.08)),
+          url("https://www.homokhatibringaklub.hu/wp-content/uploads/2024/07/56764695_2312781048778005_8938878797646659584_n-1024x576.jpg")
+            center / cover;
+        color: #fff9ef;
+      }
+
+      .hero-inner {
+        width: min(1120px, 100%);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 18px;
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 249, 239, 0.42);
+        border-radius: 999px;
+        background: rgba(255, 249, 239, 0.12);
+        font-size: 0.86rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 780px;
+        margin-bottom: 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3rem, 9vw, 7.4rem);
+        line-height: 0.9;
+        letter-spacing: 0;
+      }
+
+      .hero-copy {
+        max-width: 660px;
+        margin-bottom: 28px;
+        color: rgba(255, 249, 239, 0.92);
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+      }
+
+      .hero-actions,
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 12px 18px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-weight: 850;
+        text-decoration: none;
+        transition:
+          transform 180ms ease,
+          background 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button.primary {
+        background: #fff9ef;
+        color: var(--ink);
+      }
+
+      .button.secondary {
+        border-color: rgba(255, 249, 239, 0.52);
+        color: #fff9ef;
+      }
+
+      .button.dark {
+        background: var(--ink);
+        color: #fff9ef;
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      section {
+        padding: clamp(46px, 7vw, 92px) clamp(18px, 5vw, 68px);
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+        gap: clamp(28px, 5vw, 74px);
+        align-items: center;
+        background: var(--paper);
+      }
+
+      .section-kicker {
+        margin-bottom: 10px;
+        color: var(--tomato);
+        font-size: 0.82rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin-bottom: 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.1rem, 4vw, 4rem);
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+      }
+
+      .feature-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 26px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .feature-list li {
+        min-height: 56px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fffdf8;
+        font-weight: 800;
+      }
+
+      .rating-panel {
+        position: relative;
+        padding: clamp(24px, 4vw, 40px);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fffdf8;
+        box-shadow: var(--shadow);
+      }
+
+      .rating-main {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+
+      .rating-number {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(4rem, 8vw, 6rem);
+        line-height: 0.9;
+      }
+
+      .stars {
+        color: var(--mustard);
+        font-size: 1.45rem;
+        letter-spacing: 2px;
+      }
+
+      .rating-panel p {
+        color: var(--muted);
+      }
+
+      .hours-band {
+        background: var(--cream);
+      }
+
+      .hours-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(300px, 1.2fr);
+        gap: clamp(26px, 5vw, 64px);
+        align-items: start;
+      }
+
+      .hours-table {
+        display: grid;
+        border: 1px solid #dec8b5;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fffaf3;
+      }
+
+      .hours-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        padding: 16px 18px;
+        border-bottom: 1px solid #ead7c6;
+        font-weight: 800;
+      }
+
+      .hours-row:last-child {
+        border-bottom: 0;
+      }
+
+      .hours-row span:last-child {
+        color: var(--mint);
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.86fr) minmax(0, 1.14fr);
+        gap: clamp(28px, 5vw, 66px);
+        align-items: stretch;
+        background: #fffdf8;
+      }
+
+      .contact-card {
+        display: grid;
+        gap: 18px;
+        align-content: center;
+        padding: clamp(24px, 4vw, 42px);
+        border-radius: 8px;
+        background: var(--mint);
+        color: #fff9ef;
+      }
+
+      .contact-item {
+        display: grid;
+        gap: 3px;
+      }
+
+      .contact-item small {
+        color: rgba(255, 249, 239, 0.72);
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .contact-item a,
+      .contact-item strong {
+        font-size: 1.08rem;
+        font-weight: 850;
+        text-decoration: none;
+      }
+
+      .map-wrap {
+        position: relative;
+        display: grid;
+        min-height: 420px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background:
+          linear-gradient(90deg, rgba(36, 25, 21, 0.08) 1px, transparent 1px),
+          linear-gradient(rgba(36, 25, 21, 0.08) 1px, transparent 1px),
+          radial-gradient(circle at 54% 44%, rgba(185, 71, 49, 0.18), transparent 0 12%, transparent 13%),
+          #f8efe4;
+        background-size:
+          64px 64px,
+          64px 64px,
+          auto,
+          auto;
+      }
+
+      .map-wrap::before,
+      .map-wrap::after {
+        position: absolute;
+        content: "";
+        border-radius: 999px;
+        background: rgba(75, 125, 105, 0.55);
+        transform: rotate(-18deg);
+      }
+
+      .map-wrap::before {
+        width: 76%;
+        height: 16px;
+        left: -8%;
+        top: 34%;
+      }
+
+      .map-wrap::after {
+        width: 62%;
+        height: 12px;
+        right: -18%;
+        bottom: 28%;
+        background: rgba(215, 155, 43, 0.64);
+        transform: rotate(22deg);
+      }
+
+      .map-pin {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: min(360px, calc(100% - 42px));
+        gap: 10px;
+        justify-items: center;
+        padding: 28px;
+        border: 1px solid rgba(231, 215, 199, 0.9);
+        border-radius: 8px;
+        background: rgba(255, 253, 248, 0.92);
+        box-shadow: 0 20px 55px rgba(43, 28, 18, 0.16);
+        text-align: center;
+      }
+
+      .pin-dot {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        place-items: center;
+        border-radius: 50% 50% 50% 8px;
+        background: var(--tomato);
+        color: #fff9ef;
+        font-weight: 950;
+        transform: rotate(-45deg);
+      }
+
+      .pin-dot span {
+        transform: rotate(45deg);
+      }
+
+      .map-pin strong {
+        font-size: 1.2rem;
+      }
+
+      .map-pin p {
+        margin-bottom: 8px;
+        color: var(--muted);
+      }
+
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 24px clamp(18px, 5vw, 68px);
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      footer a {
+        font-weight: 800;
+      }
+
+      @media (max-width: 850px) {
+        .site-header {
+          position: absolute;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          min-height: 88vh;
+          background-position: center;
+        }
+
+        .intro,
+        .hours-grid,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+
+        .feature-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .hero {
+          padding-top: 96px;
+        }
+
+        .hours-row {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+
+        .button {
+          width: 100%;
+        }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "Fincsi Terasz",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Szent István út 2.",
+          "addressLocality": "Ruzsa",
+          "postalCode": "6786",
+          "addressCountry": "HU"
+        },
+        "telephone": "+36 30 221 4288",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.7",
+          "bestRating": "5"
+        },
+        "servesCuisine": "Kávézó, cukrászda, szendvics"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Fincsi Terasz kezdőlap">
+        <span class="brand-mark">F</span>
+        <span>Fincsi Terasz</span>
+      </a>
+      <nav class="nav-links" aria-label="Oldal navigáció">
+        <a href="#rolunk">Rólunk</a>
+        <a href="#ertekeles">Értékelések</a>
+        <a href="#nyitvatartas">Nyitvatartás</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="Fincsi Terasz bemutatkozó">
+        <div class="hero-inner">
+          <div class="eyebrow">Ruzsa kedves megállója</div>
+          <h1>Fincsi Terasz</h1>
+          <p class="hero-copy">
+            Kávéillat, friss sütemény, gyors szendvics és egy terasz, ahol
+            pont annyi időre lassul le a nap, amennyire szükséged van.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="tel:+36302214288">Hívás most</a>
+            <a
+              class="button secondary"
+              href="https://www.google.com/search?q=Fincsi+Terasz+Ruzsa"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Google értékelések
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro" id="rolunk">
+        <div>
+          <p class="section-kicker">Bemutatkozás</p>
+          <h2>Nem nagy ügy. Pont ezért jó.</h2>
+          <p class="lead">
+            A Fincsi Terasz az a ruzsai hely, ahová be lehet ugrani egy
+            reggeli kávéra, egy süteményre, egy szendvicsre vagy csak egy
+            pár nyugodt percre. Barátságos, közvetlen, helyi: olyan
+            találkozópont, ahol nem kell túlgondolni a jót.
+          </p>
+          <ul class="feature-list" aria-label="Fincsi Terasz kínálat">
+            <li>Kávé és üdítő</li>
+            <li>Sütemény és péksütemény</li>
+            <li>Szendvics</li>
+            <li>Teraszos leülés</li>
+          </ul>
+        </div>
+
+        <article class="rating-panel" id="ertekeles">
+          <p class="section-kicker">Google értékelés</p>
+          <div class="rating-main">
+            <strong class="rating-number">4,7</strong>
+            <div>
+              <div class="stars" aria-label="4,7 csillagos értékelés">★★★★★</div>
+              <strong>Vendégvélemények alapján</strong>
+            </div>
+          </div>
+          <p>
+            A külső értékelési források szerint a Fincsi Terasz stabilan
+            kedvelt hely: a vendégek főleg a gyors kiszolgálást, a barátságos
+            hangulatot és a könnyű megállást emelik ki.
+          </p>
+          <a
+            class="button dark"
+            href="https://www.google.com/search?q=Fincsi+Terasz+Ruzsa+Google+értékelés"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Vélemény írása Google-on
+          </a>
+        </article>
+      </section>
+
+      <section class="hours-band" id="nyitvatartas">
+        <div class="hours-grid">
+          <div>
+            <p class="section-kicker">Nyitvatartás</p>
+            <h2>Korán kelőknek is fincsi.</h2>
+            <p class="lead">
+              Reggeli kávéhoz, délutáni sütihez vagy út közbeni pihenőhöz.
+              Ünnepnapokon érdemes telefonon egyeztetni.
+            </p>
+          </div>
+          <div class="hours-table" aria-label="Fincsi Terasz nyitvatartás">
+            <div class="hours-row"><span>Hétfő</span><span>05:30 - 17:30</span></div>
+            <div class="hours-row"><span>Kedd</span><span>05:30 - 17:30</span></div>
+            <div class="hours-row"><span>Szerda</span><span>05:30 - 17:30</span></div>
+            <div class="hours-row"><span>Csütörtök</span><span>05:30 - 17:30</span></div>
+            <div class="hours-row"><span>Péntek</span><span>05:30 - 17:30</span></div>
+            <div class="hours-row"><span>Szombat</span><span>05:30 - 17:30</span></div>
+            <div class="hours-row"><span>Vasárnap</span><span>07:00 - 17:00</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="kapcsolat">
+        <div class="contact-card">
+          <p class="section-kicker">Kapcsolat</p>
+          <h2>Ugorj be, vagy szólj előre.</h2>
+          <div class="contact-item">
+            <small>Cím</small>
+            <strong>6786 Ruzsa, Szent István út 2.</strong>
+          </div>
+          <div class="contact-item">
+            <small>Telefon</small>
+            <a href="tel:+36302214288">+36 30 221 4288</a>
+          </div>
+          <div class="contact-actions">
+            <a
+              class="button primary"
+              href="https://www.google.com/maps/search/?api=1&query=Fincsi%20Terasz%20Ruzsa"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Útvonalterv
+            </a>
+          </div>
+        </div>
+        <div class="map-wrap" aria-label="Fincsi Terasz térkép">
+          <div class="map-pin">
+            <div class="pin-dot" aria-hidden="true"><span>F</span></div>
+            <strong>Fincsi Terasz, Ruzsa</strong>
+            <p>Szent István út 2. környéke, a település központjában.</p>
+            <a
+              class="button dark"
+              href="https://www.google.com/maps/search/?api=1&query=Fincsi%20Terasz%20Ruzsa"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Megnyitás Google Mapsben
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Fincsi Terasz, Ruzsa</span>
+      <span>
+        Fotóforrás:
+        <a href="https://www.homokhatibringaklub.hu/fincsi-terasz-ruzsa/" target="_blank" rel="noreferrer">
+          Homokháti Bringaklub
+        </a>
+      </span>
+    </footer>
+  </body>
+</html>
